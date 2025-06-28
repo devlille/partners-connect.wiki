@@ -17,6 +17,7 @@ start_date | DATE | not null
 end_date | DATE | not null
 subscription_start | DATE | not null
 subscription_end | DATE | not null
+location | TEXT | not null
 created_at | TIMESTAMP | default NOW()
 
 # `event_permissions`
