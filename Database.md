@@ -108,10 +108,11 @@ created_at | TIMESTAMP | DEFAULT NOW()
 
 Column | Type | Constraints
 -- | -- | --
-partner_id | UUID | PK, FK → event_partners(id)
+id | UUID | PK
+company_subscription_id | UUID | FK → company_subscriptions(id)
 option_id | UUID | PK, FK → sponsoring_options(id)
 
-# `company_emails`
+# `company_subscription_emails`
 
 Column | Type | Constraints
 -- | -- | --
