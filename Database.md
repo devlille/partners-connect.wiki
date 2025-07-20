@@ -96,7 +96,7 @@ created_at | TIMESTAMP | default NOW()
 Column | Type | Constraints
 -- | -- | --
 id | UUID | PK
-company_id | UUID | FK → companies(id)
+company_subscription_id | UUID | FK → company_subscriptions(id)
 email | TEXT | NOT NULL
 
 # `company_socials`
