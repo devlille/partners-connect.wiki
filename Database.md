@@ -78,27 +78,6 @@ site_url | TEXT | NULLABLE
 logo_url_base | TEXT | NULLABLE
 created_at | TIMESTAMP | DEFAULT NOW()
 
-# `company_subscriptions`
-
-Colonne | Type | Contraintes
--- | -- | --
-id | UUID (PK) | not null
-event_id | UUID | FK → events(id)
-company_id | UUID | FK → companies(id)
-phone | TEXT | nullable
-language | TEXT | not null
-first_pack_id | UUID | FK → sponsoring_packs(id)
-second_pack_id | UUID | FK → sponsoring_packs(id), nullable
-created_at | TIMESTAMP | default NOW()
-
-# `company_emails`
-
-Column | Type | Constraints
--- | -- | --
-id | UUID | PK
-company_subscription_id | UUID | FK → company_subscriptions(id)
-email | TEXT | NOT NULL
-
 # `company_socials`
 
 Column | Type | Constraints
@@ -108,29 +87,37 @@ company_id | UUID | FK → companies(id)
 type | TEXT | ENUM (linkedin, x, etc.)
 url | TEXT | NOT NULL
 
-# `event_partners`
+# `company_subscriptions`
 
-Column | Type | Constraints
+Colonne | Type | Contraintes
 -- | -- | --
 id | UUID | PK
 event_id | UUID | FK → events(id)
 company_id | UUID | FK → companies(id)
+phone | TEXT | nullable
+language | TEXT | not null
 selected_pack_id | UUID | FK → sponsoring_packs(id), NULLABLE
 suggestion_pack_id | UUID | FK → sponsoring_packs(id), NULLABLE
-status | TEXT | ENUM: pending, suggested, etc.
-token | TEXT | UNIQUE, NOT NULL
 suggestion_sent_at | TIMESTAMP | NULLABLE
 approved_at | TIMESTAMP | NULLABLE
 declined_at | TIMESTAMP | NULLABLE
 validated_at | TIMESTAMP | NULLABLE
 created_at | TIMESTAMP | DEFAULT NOW()
 
-# `partner_options`
+# `company_subscription_options`
 
 Column | Type | Constraints
 -- | -- | --
 partner_id | UUID | PK, FK → event_partners(id)
 option_id | UUID | PK, FK → sponsoring_options(id)
+
+# `company_emails`
+
+Column | Type | Constraints
+-- | -- | --
+id | UUID | PK
+company_subscription_id | UUID | FK → company_subscriptions(id)
+email | TEXT | NOT NULL
 
 # `invoices`
 
