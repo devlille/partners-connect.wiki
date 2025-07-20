@@ -74,8 +74,6 @@ Column | Type | Constraints
 id | UUID | PK
 name | TEXT | NOT NULL
 description | TEXT | NULLABLE
-phone | TEXT | NULLABLE
-language | TEXT | NULLABLE
 site_url | TEXT | NULLABLE
 logo_url_base | TEXT | NULLABLE
 created_at | TIMESTAMP | DEFAULT NOW()
@@ -86,8 +84,9 @@ Colonne | Type | Contraintes
 -- | -- | --
 id | UUID (PK) | not null
 event_id | UUID | FK → events(id)
-company_name | TEXT | not null
+company_id | UUID | FK → companies(id)
 phone | TEXT | nullable
+language | TEXT | not null
 first_pack_id | UUID | FK → sponsoring_packs(id)
 second_pack_id | UUID | FK → sponsoring_packs(id), nullable
 created_at | TIMESTAMP | default NOW()
