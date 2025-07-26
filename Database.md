@@ -125,15 +125,19 @@ email | TEXT | NOT NULL
 Column | Type | Constraints
 -- | -- | --
 id | UUID | PK
-partner_id | UUID | FK → event_partners(id)
-name | TEXT | NOT NULL
+company_id | UUID | FK → company(id)
+name | TEXT | NULLABLE
+contact_first_name | TEXT | NOT NULL
+contact_second_name | TEXT | NOT NULL
+contact_email | TEXT | NOT NULL
 address | TEXT | NOT NULL
-siret | TEXT | NULLABLE
+city | TEXT | NOT NULL
+zip_code | TEXT | NOT NULL
+country | VARCHAR(2) | NOT NULL
+siret | TEXT | NOT NULL
+vat | TEXT | NOT NULL
 po | TEXT | NULLABLE
-contact_display_name | TEXT | NOT NULL
-contact_role | TEXT | NOT NULL
 invoice_pdf_url | TEXT | NULLABLE
-convention_pdf_url | TEXT | NULLABLE
 status | TEXT | ENUM: pending, sent, paid
 created_at | TIMESTAMP | DEFAULT NOW()
 
